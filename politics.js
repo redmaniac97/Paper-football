@@ -20,7 +20,7 @@ const offOf=k=>OFF.find(o=>o[0]===k);
 const pol=L=>{const h=who(L);if(!h)return null;if(!h.pol)h.pol={office:null,approval:50,camp:null,cabinet:{},wars:[],allies:[],conquered:[],donated:[],favors:[],log:[]};return h.pol};
 const log=(P,t)=>{P.log.unshift(t);P.log.length=Math.min(P.log.length,40)};
 /* how strong each country's military is (rough, 1-100) */
-const POW={US:100,CN:82,RU:80,IN:62,GB:55,FR:55,KR:48,JP:47,TR:45,PK:44,IT:40,BR:38,EG:36,IR:38,ID:33,DE:40,IL:42,SA:33,AU:32,ES:30,UA:30,PL:30,MX:22,CA:25,VN:30,TW:30,GR:22,NG:16,TH:22,DZ:22,KP:35,AE:20,SY:12,IQ:14,AF:8,ZA:16,AR:15,CO:15,NO:18,SE:20,NL:20,BE:14,DK:13,PT:13,CH:16,AT:12,CZ:13,HU:11,RO:16,CL:14,PE:12,VE:10,CU:8,PH:14,MY:15,SG:20,BD:16,MA:16,QA:12,KW:9,JO:9,LB:5,YE:6,LY:7,TN:8,ET:14,KE:9,NZ:9,IE:6,FI:16,BY:12,KZ:12,AZ:12,AM:7,GE:7,RS:11,HR:9};
+const POW={US:100,CN:82,RU:80,IN:62,GB:55,FR:55,KR:48,JP:47,TR:45,PK:44,IT:40,BR:38,EG:36,IR:38,ID:33,DE:40,SA:33,AU:32,ES:30,UA:30,PL:30,MX:22,CA:25,VN:30,TW:30,GR:22,NG:16,TH:22,DZ:22,KP:35,AE:20,SY:12,IQ:14,AF:8,ZA:16,AR:15,CO:15,NO:18,SE:20,NL:20,BE:14,DK:13,PT:13,CH:16,AT:12,CZ:13,HU:11,RO:16,CL:14,PE:12,VE:10,CU:8,PH:14,MY:15,SG:20,BD:16,MA:16,QA:12,KW:9,JO:9,LB:5,YE:6,LY:7,TN:8,ET:14,KE:9,NZ:9,IE:6,FI:16,BY:12,KZ:12,AZ:12,AM:7,GE:7,RS:11,HR:9};
 /* who's allied with whom */
 const BLOCS={nato:['US','GB','FR','DE','IT','CA','ES','NL','BE','NO','DK','PL','PT','TR','GR','CZ','HU','RO','FI','SE','HR','IS','EE','LV','LT','SK','SI','BG','AL','ME','MK','LU'],pac:['US','JP','KR','AU','NZ','PH','TW'],east:['RU','BY','CN','IR','KP','SY','VE','CU'],gulf:['SA','AE','KW','QA','BH','OM','JO','EG'],}
 const blocsOf=cc=>Object.keys(BLOCS).filter(k=>BLOCS[k].includes(cc));

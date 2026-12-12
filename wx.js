@@ -10,7 +10,7 @@ const CC={GB:[160,10],IE:[180,5],CA:[130,45],RU:[150,60],NO:[170,40],SE:[160,40]
   JP:[115,10],KR:[100,10],KP:[95,15],TW:[150,0],HK:[140,0],MO:[140,0],PH:[170,0],VN:[140,0],TH:[120,0],KH:[120,0],LA:[120,0],MM:[110,0],MY:[190,0],SG:[170,0],ID:[180,0],BN:[190,0],TL:[110,0],PG:[200,0],AU:[80,0],NZ:[140,3],FJ:[170,0],
   MX:[70,0],GT:[130,0],HN:[130,0],SV:[110,0],NI:[130,0],CR:[170,0],PA:[160,0],CU:[100,0],JM:[100,0],HT:[90,0],DO:[110,0],BS:[110,0],TT:[160,0],BR:[120,0],AR:[80,2],CL:[60,3],PE:[30,0],EC:[150,0],CO:[180,0],VE:[120,0],BO:[90,2],PY:[90,0],UY:[90,0],GY:[200,0],SR:[200,0],
   NG:[100,0],GH:[100,0],CI:[120,0],SN:[40,0],ML:[30,0],NE:[20,0],TD:[30,0],MR:[10,0],BF:[50,0],ET:[90,0],SO:[30,0],DJ:[15,0],ER:[25,0],KE:[90,0],TZ:[100,0],UG:[140,0],RW:[140,0],BI:[130,0],CD:[150,0],CG:[140,0],CM:[150,0],GA:[170,0],AO:[80,0],ZM:[80,0],ZW:[70,0],MZ:[80,0],MW:[80,0],MG:[110,0],ZA:[70,1],NA:[25,0],BW:[40,0],LS:[90,6],SZ:[90,0]};
-const MONSOON=/^(IN|BD|PK|NP|LK|MM|TH|KH|LA|VN|NE|ML|TD|SN|BF|MR|SD|NG|GH|MX)$/,MED=/^(ES|PT|IT|GR|TR|CY|MT|PS|JO|LB|SY|IQ|IR|IL|MA|DZ|TN|LY|AF)$/,SOUTH=c=>/^(AU|NZ|AR|CL|UY|ZA|NA|BW|LS|SZ|ZW|MZ|MG|BR|PY|BO)$/.test(c);
+const MONSOON=/^(IN|BD|PK|NP|LK|MM|TH|KH|LA|VN|NE|ML|TD|SN|BF|MR|SD|NG|GH|MX)$/,MED=/^(ES|PT|IT|GR|TR|CY|MT|PS|JO|LB|SY|IQ|IR|MA|DZ|TN|LY|AF)$/,SOUTH=c=>/^(AU|NZ|AR|CL|UY|ZA|NA|BW|LS|SZ|ZW|MZ|MG|BR|PY|BO)$/.test(c);
 function hash(str){let h=2166136261;for(const ch of String(str)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
 function rnd(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 /* climate normals for a spot */
