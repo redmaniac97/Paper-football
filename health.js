@@ -73,7 +73,7 @@ function seasonTick(L){const H=st(L);if(!H||H.dead)return null;const a=ageOf(L),
   H.fate.filter(f=>f.age<=a&&!f.got&&!f.prev).forEach(f=>{f.got=1;if(!H.conds.some(c=>c.k===f.k)){H.conds.push({k:f.k,since:L.season,dx:false,tx:false});}});
   /* this year's short illnesses and emergencies */
   const cut=(H.vit>0?0.85:1)*(1.2-H.bar/250)*(H.tough?0.25:1);
-  D.forEach(d=>{if(LONG.has(d[6]))return;if(d[9]&&d[9]!==sx)return;if(H.conds.some(c=>c.k===d[0]&&!c.over))return;if(Math.random()<d[3][band(a)]*cut){const c={k:d[0],since:L.season,dx:true,tx:Math.random()<0.88,acute:1};H.conds.push(c);out.push(`${d[2]} ${c.tx?`You were rushed to the hospital with ${d[1].toLowerCase()} and treated${d[6]==='surgery'?' with surgery':''}.`:`You came down with ${d[1].toLowerCase()} and didn't get treatment in time.`}`)}});
+  D.forEach(d=>{if(LONG.has(d[6]))return;if(d[9]&&d[9]!==sx)return;if(H.conds.some(c=>c.k===d[0]&&!c.over))return;if(Math.random()<d[3][band(a)]*cut){const c={k:d[0],since:L.season,dx:true,tx:Math.random()<0.88,acute:1};H.conds.push(c);if(c.tx&&d[8]>0)(H.bills=H.bills||[]).push({cost:d[8],why:`Hospital stay for ${d[1].toLowerCase()}`});out.push(`${d[2]} ${c.tx?`You were rushed to the hospital with ${d[1].toLowerCase()} and treated${d[6]==='surgery'?' with surgery':''}.`:`You came down with ${d[1].toLowerCase()} and didn't get treatment in time.`}`)}});
   /* symptoms: undiagnosed problems show up sometimes */
   H.conds.forEach(c=>{if(!c.dx&&Math.random()<0.35){c.dx=true;out.push(`${icon(c.k)} You weren't feeling right. The doctor found ${label(c.k).toLowerCase()}. Get it treated at the hospital.`)}});
   /* does this year end it? */

@@ -26,7 +26,8 @@ const T=[
   ['teller','Bank teller','🏧',3.9e4],['warehouse','Warehouse picker','📦',3.9e4],['delivery','Delivery driver','🛵',3.8e4],['landscaper','Landscaper','🌿',3.7e4],['security','Security guard','🛡️',3.6e4],
   ['janitor','Janitor','🧹',3.4e4],['homehealth','Home health aide','🏡',3.4e4],['farm','Farm worker','🚜',3.3e4],['stocker','Grocery stocker','🛒',3.2e4],['server','Restaurant server','🍽️',3.1e4],
   ['retail','Retail sales associate','👕',3e4],['housekeeper','Hotel housekeeper','🛏️',3e4],['cashier','Cashier','💵',2.9e4],['barista','Barista','☕',2.8e4],['dogwalker','Dog walker','🐕',2.8e4],
-  ['carwash','Car wash attendant','🧽',2.7e4],['dish','Dishwasher','🍽',2.6e4],['lifeguard','Lifeguard','🏊',2.6e4],['usher','Movie theater usher','🎟️',2.5e4],['minwage','Fast food crew (minimum wage)','🍟',15080]]]];
+  ['carwash','Car wash attendant','🧽',2.7e4],['dish','Dishwasher','🍽',2.6e4],['lifeguard','Lifeguard','🏊',2.6e4],['usher','Movie theater usher','🎟️',2.5e4],['minwage','Fast food crew (minimum wage)','🍟',15080]]],
+ ['Public office','Start out already in power. Only where the job exists in your country.',[['pol_pres','President (or dictator, where there are no elections)','🏛️',400e3],['pol_gov','Governor','🏛️',200e3],['pol_senate','Senator','🏛️',174e3],['pol_house','Member of Congress','🏛️',174e3],['pol_mayor','Mayor','🏛️',150e3]]]];
 const JOBS=[];T.forEach((t,ti)=>t[2].forEach(j=>JOBS.push({id:j[0],n:j[1],ic:j[2],pay:j[3],tier:ti})));
 const jobOf=id=>JOBS.find(j=>j.id===id)||null;
 /* what a day at work looks like (shown when you go to work in first person) */
@@ -36,7 +37,8 @@ PF.LIFE={TIERS:T,JOBS,jobOf,dayOf};
 })();
 /* ---------- career tracks: 5 to 20 promotions per job, missions to unlock each one, up to 3 promotions a year ---------- */
 (function(){const LF=PF.LIFE;
-const LAD={
+const LAD={pol_pres:['President','President (second term)'],pol_gov:['Governor','Governor (second term)'],pol_senate:['Junior senator','Senior senator','Committee chair','Majority leader'],pol_house:['Freshman member','Member of Congress','Committee chair','Speaker of the House'],pol_mayor:['Mayor','Mayor (second term)','Mayor (third term)'],
+ 
  mullah:['Assistant imam','Imam','Senior imam','Head imam of the masjid','Imam of a large Islamic center','Regional scholar','National scholar and author','Mufti'],
  minwage:['Crew member','Crew trainer','Shift leader','Assistant manager','Restaurant general manager','Area supervisor','District manager','Franchise owner (1 store)','Multi-unit franchise owner'],
  teacher:['Student teacher','Teacher','Senior teacher','Department head','Assistant principal','Principal','Assistant superintendent','Superintendent'],

@@ -1080,7 +1080,7 @@ function slim(L){
    contracts on file but nobody gets paid or counted. The cap is its own switch (it only matters with salaries on). */
 function setSalaries(L,on){L.set.salary=!!on;if(!on)return;if(!L.set.cap)L.set.cap=LEVELS[L.level].cap||10000;
   Object.values(L.players).forEach(p=>{if(p.retired||p.contract)return;try{p.contract=mkContract(L,p,ask(L,p),p.team==null?1:prefYears(L,p))}catch(e){}})}
-function newSeason(L){if(PF.Prest)PF.Prest.seasonTick(L);try{if(PF.HEALTH)PF.HEALTH.seasonTick(L);if(PF.POL)PF.POL.seasonTick(L)}catch(e){console.warn('health',e)}if(L.level==='college'&&!L.set.capMig){L.set.capMig=1;L.set.capOn=false}
+function newSeason(L){if(PF.Prest)PF.Prest.seasonTick(L);try{if(PF.HEALTH)PF.HEALTH.seasonTick(L);if(PF.POL)PF.POL.seasonTick(L);if(PF.DEBT){const m=PF.DEBT.seasonTick(L);const H=PF.HEALTH&&PF.HEALTH.st(L);if(H&&m.length){m.forEach(t=>H.log.unshift(t));H.unseen=(H.unseen||0)+m.length}}}catch(e){console.warn('health',e)}if(L.level==='college'&&!L.set.capMig){L.set.capMig=1;L.set.capOn=false}
   rollover(L);
   L.archive=L.archive||{};L.archive[L.season]={schedule:L.schedule,po:L.po?{rounds:L.po.rounds}:null};
   slim(L);
