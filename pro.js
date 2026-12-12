@@ -21,9 +21,13 @@ const PAL=[['#0f766e','#111827','t'],['#65a30d','#1e3a8a','g'],['#b45309','#3341
  ['#be123c','#1f2937','r'],['#1d4ed8','#f59e0b','b'],['#4d7c0f','#fef3c7','g'],['#9d174d','#e5e7eb','m'],['#0369a1','#e11d48','b'],['#854d0e','#fde68a','n']];
 function teams(){let pi=0;return TEAMS.map(([c,d,line])=>{const[city,nick,avoid='']=line.split('|');let k=0,pal;do{pal=PAL[(pi+k)%PAL.length];k++}while(avoid.includes(pal[2])&&k<PAL.length);pi+=7;
   return{city,nick,color:pal[0],color2:pal[1],conf:c,div:d}})}
+/* the league's shape in each time period (see era.js) */
+const ERA_FMT={'1880s':{n:8,divs:1,po:2,g:8,name:'Athletic Club League'},'1920s':{n:12,divs:1,po:2,g:10,name:'Pro Football League'},'1940s':{n:10,divs:1,po:2,g:11,name:'Pro Football League'},'1960s':{n:14,divs:1,po:2,g:14,name:'Pro Football League'},'1990s':{n:30,divs:3,po:12,g:16,name:'Pro League'}};
+const OLDCITY=['Chicago','New York','Philadelphia','Detroit','Pittsburgh','Brooklyn','Boston','Washington','Cleveland','Milwaukee','Baltimore','Los Angeles','San Francisco','Minneapolis','Dallas','Buffalo','Kansas City','Denver','Houston','Miami','Atlanta','New Orleans','Cincinnati','Seattle','Tampa','Indianapolis','Phoenix','Charlotte','Jacksonville','Nashville','Las Vegas','Hollywood'];
 function league(season,o,named){
-  const LG=PF.L,lv=LG.LEVELS.pro,list=teams();
-  const L=LG.newLeague({gender:o.gender,sepK:!!o.sepK,sepD:!!o.sepD,level:'pro',season,name:'Pro League',games:17,playoffs:14,confs:2,divs:4,customConf:true,teams:list.map(t=>({city:t.city,nick:t.nick,color:t.color,conf:t.conf,div:t.div})),
+  const LG=PF.L,lv=LG.LEVELS.pro,EF=ERA_FMT[o.era]||null;let list=teams();
+  if(EF){list=list.slice().sort((a,b)=>OLDCITY.indexOf(a.city)-OLDCITY.indexOf(b.city)).slice(0,EF.n);const per=EF.n/(2*EF.divs);list.forEach((t,i)=>{t.conf=i%2;t.div=Math.floor(Math.floor(i/2)/per)})}
+  const L=LG.newLeague({gender:o.gender,sepK:!!o.sepK,sepD:!!o.sepD,level:'pro',season,name:EF?EF.name:'Pro League',games:EF?EF.g:17,playoffs:EF?EF.po:14,confs:2,divs:EF?EF.divs:4,customConf:true,teams:list.map(t=>({city:t.city,nick:t.nick,color:t.color,conf:t.conf,div:t.div})),
     rosterSize:6,bench:6,salary:lv.salary,capOn:true,cap:lv.cap,defense:!!o.defense,fmt:o.fmt,perMin:o.perMin,maxDowns:o.maxDowns,playClock:o.playClock,difficulty:o.difficulty});
   L.set.proWorld=true;L.confNames=CONFS.slice();L.divNames=DIVS.slice();L.teams.forEach((t,i)=>{t.color2=list[i].color2;const w=t.city.split(' ');t.abbr=(w.length>1?w.map(x=>x[0]).join('')+t.nick[0]:t.city.slice(0,3)).toUpperCase()});
   if(named&&named.city){let i=L.teams.findIndex(t=>t.city===named.city&&t.nick===named.nick);if(i<0){i=0;L.teams[0].city=named.city;L.teams[0].nick=named.nick||L.teams[0].nick}L._namedTid=i}

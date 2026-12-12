@@ -88,7 +88,9 @@ const CONFN=['East','West','North','South'],DIVN=['North','South','East','West',
 const STATK=['sk','pbu','stf','gp','pa','pc','py','ptd','pint','ra','ry','rtd','rc','rcy','rctd','fga','fgm','flg','xpa','xpm','pn','pny','dint','fum','frec','f20a','f20m','f30a','f30m','f40a','f40m','f50a','f50m','ko','kotb','kost','pi20','ptb','pst'];
 const fgB=y=>y<30?'f20':y<40?'f30':y<50?'f40':'f50';
 const blank=()=>Object.fromEntries(STATK.map(k=>[k,0]));
-const money=n=>n<0?'-'+money(-n):n>=1e9?'$'+(n/1e9).toFixed(n%1e9?2:0)+'B':n>=1e6?'$'+(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n).toLocaleString();
+const money0=n=>n<0?'-'+money0(-n):n>=1e9?'$'+(n/1e9).toFixed(n%1e9?2:0)+'B':n>=1e6?'$'+(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n).toLocaleString();
+/* money is kept in today's dollars and shown in the dollars of the year you're in (see era.js) */
+const money=n=>{try{if(PF.ERA&&PF.curL&&PF.curL.era&&typeof n==='number')n=n*PF.ERA.k(PF.curL)}catch(e){}return money0(n)};
 const nice=n=>{if(n<=0)return 0;const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-1));return Math.max(1,Math.round(n/p)*p)};
 
 /* ---------- creation ---------- */
