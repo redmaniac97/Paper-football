@@ -34,5 +34,9 @@ function proFormat(y){if(y<1920)return{teams:0,note:'There is no pro football le
 function collegeFormat(y){if(y<1935)return{note:'No national playoff. Bowl games and newspaper polls decide the champion.'};if(y<1998)return{note:'The polls crown the champion after the bowl games.'};if(y<2014)return{note:'The BCS picks two teams for a title game.'};if(y<2024)return{note:'A 4-team College Football Playoff.'};return{note:'A 12-team College Football Playoff.'}}
 /* the look of the times: street colors, clothes, traffic */
 function look(y){return{dirt:y<1915,gas:y<1925,lights:y>=1925,phones:y>=1995,cars:y>=1910,traffic:y<1915?0.15:y<1935?0.35:y<1955?0.55:y<1980?0.8:1,carCols:y<1935?['#111827','#1f2937','#14532d','#3f2a1d']:y<1960?['#7f1d1d','#14532d','#1e3a8a','#f5f5f4','#111827','#a3a3a3']:null,hats:y<1960,formal:y<1950,maxH:MAXH(y)}}
-PF.ERA={ERAS,cpi,yearOf,eraOf,start,k,can,SINCE,countryName,proFormat,collegeFormat,look,MAXH};
+/* the political map of a year: which modern countries were part of the same empire or state then */
+function groups(y){const t=y<1914?OLD[1880]:y<1939?OLD[1920]:y<1946?OLD[1940]:y<1990?OLD[1960]:y<1997?OLD[1990]:null;return t||null}
+const HCOL=['#7c5c3a','#5b6b3a','#6b4f7a','#3f6b6b','#8a6a2a','#6b3f3f','#3f4f7a','#5a7a4a','#7a5a5a','#4a6a8a'];
+function colorOf(name){let h=0;for(const ch of String(name))h=(h*31+ch.charCodeAt(0))>>>0;return HCOL[h%HCOL.length]}
+PF.ERA={groups,colorOf,cpi,yearOf,eraOf,start,k,can,SINCE,countryName,proFormat,collegeFormat,look,MAXH};
 })();
