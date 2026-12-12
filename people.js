@@ -9,7 +9,7 @@ const P={ready:false,failed:false,cbs:[],live:[]};
 const PART={body:0,cloth:1,hair:2,eyes:3};
 /* average colour of the skin in the body textures (the tint maps it onto any skin tone) */
 const SKIN_REF={m:[159,114,81],f:[168,123,85]},HAIR_REF=143;
-const CLIP={idle:'Idle_Loop',walk:'Walk_Loop',jog:'Jog_Fwd_Loop',run:'Sprint_Loop',talk:'Idle_Talking_Loop',sit:'Sitting_Idle_Loop',drive:'Driving_Loop',dance:'Dance_Loop',kneel:'Fixing_Kneeling',cheer:'Jump_Loop',interact:'Interact',push:'Push_Loop',crouch:'Crouch_Idle_Loop',formal:'Walk_Formal_Loop',carry:'Walk_Carry_Loop',folded:'Idle_FoldArms_Loop',phone:'Idle_TalkingPhone_Loop',no:'Idle_No_Loop',yes:'Yes',throw:'OverhandThrow',eat:'Consume',open:'Chest_Open',rail:'Idle_Rail_Loop',getup:'LayToIdle',hit:'Hit_Knockback',water:'Farm_Watering',slide:'Slide_Loop',swim:'Swim_Fwd_Loop',swimIdle:'Swim_Idle_Loop',crouchWalk:'Crouch_Fwd_Loop',punch:'Punch_Cross',jumpStart:'Jump_Start',jumpLand:'Jump_Land',sitDown:'Sitting_Enter',standUp:'Sitting_Exit',lantern:'Idle_Lantern_Loop'};
+const CLIP={idle:'Idle_Loop',walk:'Walk_Loop',jog:'Jog_Fwd_Loop',run:'Sprint_Loop',talk:'Idle_Talking_Loop',sit:'Sitting_Idle_Loop',drive:'Driving_Loop',dance:'Dance_Loop',kneel:'Fixing_Kneeling',cheer:'Jump_Loop',interact:'Interact',push:'Push_Loop',crouch:'Crouch_Idle_Loop',formal:'Walk_Formal_Loop',carry:'Walk_Carry_Loop',folded:'Idle_FoldArms_Loop',phone:'Idle_TalkingPhone_Loop',no:'Idle_No_Loop',yes:'Yes',throw:'OverhandThrow',eat:'Consume',open:'Chest_Open',rail:'Idle_Rail_Loop',getup:'LayToIdle',hit:'Hit_Knockback',water:'Farm_Watering',slide:'Slide_Loop',swim:'Swim_Fwd_Loop',swimIdle:'Swim_Idle_Loop',crouchWalk:'Crouch_Fwd_Loop',punch:'Punch_Cross',jab:'Punch_Jab',die:'Death01',hitChest:'Hit_Chest',hitHead:'Hit_Head',roll:'Roll',jumpStart:'Jump_Start',jumpLand:'Jump_Land',sitDown:'Sitting_Enter',standUp:'Sitting_Exit',lantern:'Idle_Lantern_Loop'};
 
 function script(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 
@@ -350,10 +350,10 @@ function locoStyle(p){const S=p.sty,B=p.bone,W=p._w;if(!S||!W)return;if(!_sq){_s
 
 /* one-off actions on top of everything: P.act(person,'eat'|'throw'|'phone'|'talk'|'yes'|'no'|'hit'|'fall'|'dance'|'water'|'open'|'punch'|...,
    {dur:seconds}). 'fall' is knocked down, then gets back up. Walking away cancels it. */
-P.act=function(p,k,o={}){if(!p||!p.skinned)return;const seq=k==='fall'?['hit','getup']:[k];if(!seq.every(x=>P.clips[CLIP[x]]))return;p.one={seq,i:0,t:0,dur:o.dur||0}};
-function oneShot(p,speed,dt){const o=p.one;if(speed>0.6&&o.t>0.3){p.one=null;return false}const k=o.seq[o.i],c=P.clips[CLIP[k]];
+P.act=function(p,k,o={}){if(!p||!p.skinned)return;const seq=k==='fall'?['hit','getup']:[k];if(!seq.every(x=>P.clips[CLIP[x]]))return;p.one={seq,i:0,t:0,dur:o.dur||0,hold:!!o.hold}};
+function oneShot(p,speed,dt){const o=p.one;if(speed>0.6&&o.t>0.3&&!o.hold){p.one=null;return false}const k=o.seq[o.i],c=P.clips[CLIP[k]];
   if(o.t===0){if(p.cur==='loco')LOCO.forEach(x=>{const ac=p.mixer.existingAction(P.clips[CLIP[x]]);if(ac)ac.fadeOut(0.2)});p.play(k,0.2);const ac=p.mixer.existingAction(c);if(ac){const loop=/_Loop$/.test(c.name)&&o.dur;ac.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,Infinity);ac.clampWhenFinished=!loop}}
-  o.t+=dt;const len=o.dur&&/_Loop$/.test(c.name)?o.dur:c.duration;if(o.t>=len-0.05){o.i++;o.t=0;if(o.i>=o.seq.length){p.one=null;return false}}
+  o.t+=dt;const len=o.dur&&/_Loop$/.test(c.name)?o.dur:c.duration;if(o.t>=len-0.05){if(o.hold){o.t=len-0.05;p.mixer.update(0);p.post&&p.post();p.root.position.y=0;p.frame=P.frameNo;return true}o.i++;o.t=0;if(o.i>=o.seq.length){p.one=null;return false}}
   p.mixer.update(dt);p.post&&p.post();p.root.position.y=0;p.frame=P.frameNo;return true}
 /* every frame: walk/jog/run by speed, special poses from the old limb handles, then apply those handles on top */
 let _q,_pq,_rq,_e;
