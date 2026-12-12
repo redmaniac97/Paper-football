@@ -1,0 +1,10 @@
+Paper Football by Imagine Sports — third-party art (all CC0 1.0, public domain; credit not required, given anyway)
+
+People: "Universal Base Characters" (Standard) by Quaternius — https://quaternius.com
+Animations: "Universal Animation Library" (Standard) and "Universal Animation Library 2" (Standard) by Quaternius — https://quaternius.com
+  anims2.json holds clips from both, retargeted onto the game's skeleton (downloaded from opengameart.org, CC0).
+  male.json / female.json / anims.json are built from these: clothing shells, low-detail copies and
+  compression were added for this game. Skin, hair and eye textures resized from the same pack.
+City buildings and houses: "City Kit Commercial" 2.1 and "City Kit Suburban" 2.0 by Kenney — https://kenney.nl  (city.json, house_*.png)
+
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
