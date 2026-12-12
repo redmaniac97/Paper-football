@@ -17,7 +17,7 @@ function start(L,k){const e=ERAS.find(x=>x.k===k)||ERAS[ERAS.length-1];if(e.k===
 /* money shown in the dollars of the time */
 function k(L){return cpi(yearOf(L||PF.curL))}
 /* first year things were for sale */
-const SINCE={cycle:1885,bike:1885,horse:1880,carriage:1880,used:1912,compact:1960,minivan:1984,truck:1925,muscle:1964,offroad:1945,van:1960,suv:1992,ev:2012,sport:1955,sedan4:1935,hatch5:1975,compactsuv:2000,box:1925,taxi:1915,bus:1920,scooter:1950,limo:1930,ev_pod:2025,ev_sedan:2025,ev_cross:2025,ev_suv:2025,
+const SINCE={cycle:1885,bike:1885,horse:1880,carriage:1880,used:1912,compact:1960,minivan:1984,truck:1925,muscle:1964,offroad:1945,van:1960,suv:1992,ev:2012,sport:1955,sedan4:1935,hatch5:1975,compactsuv:2000,box:1925,taxi:1915,bus:1920,scooter:1950,limo:1930,ev_pod:2025,ev_sedan:2025,ev_cross:2025,ev_suv:2025,mil_tank:1917,mil_apc:1950,mil_heli:1972,mil_jet:1950,mil_ship:1880,mil_carrier:1922,
   fist:0,knuckles:1880,bat:1880,knife:1880,crowbar:1880,machete:1880,golf:1890,p9:1985,p45:1911,rev:1880,hvy:1983,smg:1921,msmg:1964,csmg:2001,ar:1964,carb:1994,bull:1977,br:1957,pump:1897,sawn:1880,ashot:1950,snip:1903,hsnip:1982,mark:1990,lmg:1918,mini:1963,rpg:1961,gl:1961,gren:1915,molo:1939};
 const can=(key,y)=>!(key in SINCE)||SINCE[key]<=y;
 /* city skylines: the tallest buildings of the day */

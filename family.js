@@ -22,7 +22,8 @@ const PF=window.PF=window.PF||{};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1));
 const LG=()=>PF.L;
 const who=L=>L.staff||L.career||null;
-function fam(L){const h=who(L);if(!h)return null;if(!h.fam)h.fam={partner:null,kids:[],exes:[],seq:0,days:{}};return h.fam}
+function fam(L){const h=who(L);if(!h)return null;if(!h.fam)h.fam={partner:null,kids:[],exes:[],seq:0,days:{}};const F=h.fam;
+  /* your mom and dad */if(!F.parents){try{const sur=String(h.name||'').trim().split(' ').slice(1).join(' ')||'';const a=myAge(L),fn=n=>(n||'').split(' ')[0];F.parents=[{name:`${fn(LG().randName())} ${sur}`.trim(),gender:'m',age0:a+26+ri(0,10),met:L.season},{name:`${fn(LG().randNameF())} ${sur}`.trim(),gender:'f',age0:a+24+ri(0,9),met:L.season}]}catch(e){F.parents=[]}}return F}
 function myAge(L){if(L.staff)return L.staff.age||40;const p=PF.C&&PF.C.cp(L);return p?p.age:18}
 const myGender=L=>{const h=who(L);return h&&h.gender==='f'?'f':'m'};
 const pAge=(L,p)=>p.age0+(L.season-p.met);
@@ -147,6 +148,10 @@ function leagueNews(L){if(L.phase!=='regular'||Math.random()>0.55)return;const g
 const pk=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- once a season ---------- */
 function seasonTick(L){const F=fam(L);if(!F||F.tick===L.season)return;supportTick(L);goPlanned(L);F.tick=L.season;const h=who(L);
+  /* parents age, and some day they pass away */
+  try{(F.parents||[]).forEach(p=>{if(p.died)return;const a=p.age0+(L.season-p.met);if(PF.HEALTH&&Math.random()<PF.HEALTH.qx(a)){p.died=L.season;news(L,`Your ${p.gender==='f'?'mom':'dad'}, ${p.name.split(' ')[0]}, passed away at ${a}.`)}})}catch(e){}
+  /* grown kids move out, like in real life: some at 18 for college or work, most by their mid-twenties */
+  try{(F.kids||[]).forEach(k=>{if(k.out||k.gone)return;const a=kAge(L,k);if(a<18)return;const p=a<20?0.25:a<23?0.3:a<27?0.4:0.55;if(Math.random()<p){k.out=L.season;k.outWhy=['for college','for a new job','with their partner','into their own apartment','across the country'][Math.floor(Math.random()*5)];news(L,`${k.name.split(' ')[0]} moved out ${k.outWhy}.`)}})}catch(e){}
   const busy=L.staff?(L.staff.role==='owner'||L.staff.role==='gm'||L.staff.job==='HC'?6:4):3;
   /* every endorsement deal means shoots and appearances away from home */
   const nd=(h.deals||[]).length;if(nd){if(F.partner)bump(L,'partner',-1.5*nd);F.kids.forEach(k=>{if(kAge(L,k)>=4)bump(L,k.id,-nd)})}

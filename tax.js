@@ -98,7 +98,7 @@ function married(L){const F=PF.F&&PF.F.fam?PF.F.fam(L):null;return!!(F&&F.partne
 function kidsN(L){const F=PF.F&&PF.F.fam?PF.F.fam(L):null;return F?F.kids.filter(k=>!PF.F.kAge||PF.F.kAge(L,k)<18).length:0}
 
 /* the yearly tax bill on income `inc` */
-function incomeTax(L,inc,r){r=r||residence(L);inc=Math.max(0,inc||0);const lines=[];
+function incomeTax(L,inc,r){r=r||residence(L);inc=Math.max(0,inc||0);try{const P=L&&(L.career||L.staff)&&(L.career||L.staff).pol;if(P&&P.taxMult&&P.taxUntil>=L.season)inc*=P.taxMult}catch(e){}const lines=[];
   if(r.cc==='US'){const m=married(L)?'m':'s',ti=Math.max(0,inc-FED.std[m]);
     lines.push(['Federal income tax',brTax(FED[m],ti),topRate(FED[m],ti)]);
     const ss=Math.min(inc,SS_CAP)*0.062,med=inc*0.0145+Math.max(0,inc-(m==='m'?250000:200000))*0.009;lines.push(['Social Security',ss],['Medicare',med]);
