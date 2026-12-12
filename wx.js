@@ -69,7 +69,7 @@ function monthT(t,month,crude){const c=t&&t.lat!=null?climJJ(t.lat,t.lon):null;l
 function crudeT(t,month){const al=Math.abs(t.lat),nn=normals(t.st||'',t.cc||'US',t.lat,t.lon),dry=nn.rain<45,mm=(t.lat<0?month+6:month)%12;let Tm=27-0.5*Math.max(0,al-15)-0.008*Math.max(0,al-35)**2+(dry&&al<40?4:0),A=1+0.38*Math.max(0,al-10);if(t.coast)A*=0.62;if(dry)A*=1.1;return Tm-A*Math.cos(2*Math.PI*(mm+0.5-0.55)/12)}
 function avgT(t,month){return monthT(t,month,crudeT(t,month))}
 /* the weather for a town on a given day (same town + same day = same weather) */
-function day(t,month,dayKey){if(!t||t.lat==null)return{kind:'clear',cover:false,label:'☀️ Clear'};const st=stats(t,month),r=rnd(hash(`${t.n||''}|${t.st||t.cc}|${dayKey}`));
+function day(t,month,dayKey){if(!t||t.lat==null)return{kind:'clear',cover:false,label:'☀️ Clear'};const st=stats(t,month),r=rnd(hash(`${Math.round(t.lat/0.7)}|${Math.round(t.lon/0.9)}|${dayKey}`));
   const x=r();let kind='clear';if(x<st.snowP)kind='snow';else if(x<st.snowP+st.rainP)kind='rain';else if(x<st.snowP+st.rainP+0.22)kind='cloudy';
   /* deep cold keeps the snow on the ground: if the month averages well below freezing it stays white */
   const nn=st.normals,Td=avgT(t,month);
@@ -82,7 +82,7 @@ function day(t,month,dayKey){if(!t||t.lat==null)return{kind:'clear',cover:false,
 /* temperature (°C): annual mean falls with latitude, the summer-winter swing grows with latitude and shrinks by the sea;
    deserts are hot by day and cool at night; mountains are colder */
 function temps(t,month,dayKey,w){const n=normals(t.st||'',t.cc||'US',t.lat==null?40:t.lat,t.lon),dry=n.rain<45;
-  const Td=t.lat==null?12:avgT(t,month),r=rnd(hash(`${t.n||''}|T|${dayKey}`)),jit=(r()-0.5)*6,dr=dry?15:t.coast?6:9;let hi=Td+dr/2+jit,lo=Td-dr/2+jit*0.7;
+  const Td=t.lat==null?12:avgT(t,month),r=rnd(hash(`${Math.round(t.lat/0.7)}|${Math.round(t.lon/0.9)}|T|${dayKey}`)),jit=(r()-0.5)*6,dr=dry?15:t.coast?6:9;let hi=Td+dr/2+jit,lo=Td-dr/2+jit*0.7;
   if(w&&(w.kind==='rain'||w.kind==='cloudy')){hi-=3;lo+=1}if(w&&w.kind==='snow'){hi=Math.min(hi,1);lo=Math.min(lo,-3)}if(w&&w.ground&&w.kind!=='snow')hi=Math.min(hi,4);if(w&&w.kind==='rain'&&lo<1){lo=1;hi=Math.max(hi,3)}
   return{hi:Math.round(hi),lo:Math.round(lo)}}
 function forecast(t,month0,dayKey,days,doy){const out=[];for(let i=0;i<(days||7);i++){const m=doy!=null?new Date(2026,0,doy+i).getMonth():month0,k=i?dayKey+'+'+i:dayKey,w=day(t,m,k);w.temp=temps(t,m,k,w);out.push(w)}return out}

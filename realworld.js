@@ -14,8 +14,8 @@ const PF=window.PF=window.PF||{};
 const Z=14,EXT=4096;
 const SRC={tilejson:'https://tiles.openfreemap.org/planet',remote:null,index:null,packs:new Map()};
 let probe=null;
-function probeRemote(){if(probe)return probe;probe=new Promise(res=>{let done=false;const to=setTimeout(()=>{if(!done){done=true;res(false)}},3500);
-  try{fetch(SRC.tilejson).then(r=>r.ok?r.json():null).then(j=>{if(done)return;done=true;clearTimeout(to);if(j&&j.tiles&&j.tiles[0]){SRC.remote=j.tiles[0];res(true)}else res(false)}).catch(()=>{if(!done){done=true;clearTimeout(to);res(false)}})}catch(e){done=true;res(false)}});return probe}
+function probeRemote(){if(probe)return probe;probe=new Promise(res=>{let done=false;const to=setTimeout(()=>{if(!done){done=true;probe=null;res(false)}},12000);
+  try{fetch(SRC.tilejson).then(r=>r.ok?r.json():null).then(j=>{if(done)return;done=true;clearTimeout(to);if(j&&j.tiles&&j.tiles[0]){SRC.remote=j.tiles[0];res(true)}else res(false)}).catch(()=>{if(!done){done=true;clearTimeout(to);probe=null;res(false)}})}catch(e){done=true;res(false)}});return probe}
 let idxP=null;function loadIndex(){if(idxP)return idxP;idxP=fetch('tiles/index.json').then(r=>r.ok?r.json():null).then(j=>{SRC.index=j;return j}).catch(()=>null);return idxP}
 setTimeout(()=>{loadIndex();probeRemote()},1500);
 
