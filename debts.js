@@ -15,9 +15,9 @@ const OOP_MAX=9450;
 function cc(L){try{const h=who(L);return h&&h.home&&h.home.cc||'US'}catch(e){return'US'}}
 function yr(L){return PF.ERA?PF.ERA.yearOf(L):2026}
 function ds(L){const h=who(L);if(!h)return null;if(!h.debts)h.debts={student:{bal:0,orig:0},medical:{bal:0},oop:{season:-1,used:0},ss:0};return h.debts}
-function insured(L){const h=who(L);return !!(h&&(h.life&&h.life.job||L.staff||(me(L)&&me(L).team!=null)))}
+function insured(L){if(yr(L)<1940)return false;const h=who(L);return !!(h&&(h.life&&h.life.job||L.staff||(me(L)&&me(L).team!=null)))}
 /* what a medical bill costs you after insurance */
-function share(L,cost){const c=cc(L);if(c!=='US')return Math.round(cost*0.03);if(!insured(L))return cost;const D=ds(L);if(D.oop.season!==L.season){D.oop={season:L.season,used:0}}return Math.max(0,Math.min(cost,OOP_MAX-D.oop.used))}
+function share(L,cost){const c=cc(L),y=yr(L);/* before modern medicine, care was simple and cheap (and nobody had insurance) */if(y<1940)cost*=y<1915?0.06:0.12;if(c!=='US'&&y>=1950)return Math.round(cost*0.03);if(c!=='US')return Math.round(cost);if(!insured(L))return cost;const D=ds(L);if(D.oop.season!==L.season){D.oop={season:L.season,used:0}}return Math.max(0,Math.min(cost,OOP_MAX-D.oop.used))}
 function useOop(L,amt){const D=ds(L);if(D.oop.season!==L.season)D.oop={season:L.season,used:0};D.oop.used+=amt}
 /* add debt (a loan for school, or a hospital bill you can't pay) */
 function add(L,k,amt){const D=ds(L);if(!D||!(amt>0))return;if(k==='student'){D.student.bal+=amt;D.student.orig+=amt}else D.medical.bal+=amt}
@@ -33,5 +33,7 @@ function seasonTick(L){const D=ds(L),b=bank(L);if(!D||!b)return[];const out=[];
   return out}
 /* nationwide forgiveness (the president's call): wipes your own debt of that kind too */
 function forgive(L,k){const D=ds(L);if(D){if(k==='student')D.student={bal:0,orig:0};if(k==='medical')D.medical={bal:0}}}
-PF.DEBT={ds,add,share,medBill,useOop,insured,seasonTick,forgive,OOP_MAX};
+/* federal student loans started in 1958 */
+const loansOk=L=>yr(L)>=1958;
+PF.DEBT={loansOk,ds,add,share,medBill,useOop,insured,seasonTick,forgive,OOP_MAX};
 })();

@@ -99,13 +99,16 @@ function kidsN(L){const F=PF.F&&PF.F.fam?PF.F.fam(L):null;return F?F.kids.filter
 
 /* the yearly tax bill on income `inc` */
 function incomeTax(L,inc,r){r=r||residence(L);inc=Math.max(0,inc||0);try{const P=L&&(L.career||L.staff)&&(L.career||L.staff).pol;if(P&&P.taxMult&&P.taxUntil>=L.season)inc*=P.taxMult}catch(e){}const lines=[];
-  if(r.cc==='US'){const m=married(L)?'m':'s',ti=Math.max(0,inc-FED.std[m]);
-    lines.push(['Federal income tax',brTax(FED[m],ti),topRate(FED[m],ti)]);
-    const ss=Math.min(inc,SS_CAP)*0.062,med=inc*0.0145+Math.max(0,inc-(m==='m'?250000:200000))*0.009;lines.push(['Social Security',ss],['Medicare',med]);
-    const sb=ST[r.state]||NONE,sti=Math.max(0,inc-(sb.length?FED.std[m]*0.3:0));lines.push([`${ST_NAME[r.state]||r.state||'State'} state tax`,brTax(sb,sti),topRate(sb,sti)]);
-    const lc=LOCAL[norm(r.city)];if(lc&&!(lc[0]==='New York City'&&r.state!=='NY'))lines.push([`${lc[0]} city tax`,brTax(lc[1],sti)]);}
-  else{const X0=INTL[r.cc]||((PF.INTL&&(PF.INTL.countries.find(c=>c.cc===r.cc)||{}).hi)?GENERIC_HI:GENERIC),ti=Math.max(0,inc-X0.std);lines.push([X0.name+(INTL[r.cc]?'':` (${r.country})`),brTax(X0.br,ti),topRate(X0.br,ti)]);
-    if(X0.extra){let e=brTax(X0.extra.br,inc);if(X0.extra.cap)e=Math.min(e,X0.extra.cap);lines.push([X0.extra.n,e])}}
+  /* taxes through history: no US income tax before 1913 (and only the rich paid it until WWII), Social Security from 1937, Medicare from 1966, most state income taxes after 1911, city taxes from the 1960s */
+  const Y=(()=>{try{return PF.ERA&&L?PF.ERA.yearOf(L):2026}catch(e){return 2026}})();
+  if(r.cc==='US'){const m=married(L)?'m':'s',ex=Y<1942?95000*(m==='m'?1.35:1):FED.std[m],ti=Math.max(0,inc-ex),fm=Y<1913?0:Y<1942?0.35:1;
+    if(fm)lines.push(['Federal income tax',brTax(FED[m],ti)*fm,topRate(FED[m],ti)*fm]);
+    const ssm=Y<1937?0:Y<1950?0.16:Y<1970?0.6:1,ss=Math.min(inc,SS_CAP)*0.062*ssm,med=Y<1966?0:inc*0.0145+Math.max(0,inc-(m==='m'?250000:200000))*0.009*(Y<2013?0:1);if(ssm)lines.push(['Social Security',ss]);if(med)lines.push(['Medicare',med]);
+    const stm=Y<1911?0:Y<1960?0.45:1,sb=ST[r.state]||NONE,sti=Math.max(0,inc-(sb.length?FED.std[m]*0.3:0));if(stm)lines.push([`${ST_NAME[r.state]||r.state||'State'} state tax`,brTax(sb,sti)*stm,topRate(sb,sti)*stm]);
+    const lc=LOCAL[norm(r.city)];if(Y>=1966&&lc&&!(lc[0]==='New York City'&&r.state!=='NY'))lines.push([`${lc[0]} city tax`,brTax(lc[1],sti)]);
+    if(!lines.length)lines.push([Y<1913?`No income tax in ${Y}`:'No tax at your income',0,0]);}
+  else{const X0=INTL[r.cc]||((PF.INTL&&(PF.INTL.countries.find(c=>c.cc===r.cc)||{}).hi)?GENERIC_HI:GENERIC),ti=Math.max(0,inc-X0.std);const xm=Y<1910?0.15:Y<1940?0.45:Y<1960?0.8:1;lines.push([X0.name+(INTL[r.cc]?'':` (${r.country})`),brTax(X0.br,ti)*xm,topRate(X0.br,ti)*xm]);
+    if(X0.extra&&Y>=1950){let e=brTax(X0.extra.br,inc);if(X0.extra.cap)e=Math.min(e,X0.extra.cap);lines.push([X0.extra.n,e])}}
   const tot=lines.reduce((a,x)=>a+x[1],0);return{lines:lines.map(x=>({n:x[0],amt:Math.round(x[1]),top:x[2]})),total:Math.round(tot),rate:inc?tot/inc:0,inc,res:r}}
 
 /* property tax on everything you own that's land or a building */
