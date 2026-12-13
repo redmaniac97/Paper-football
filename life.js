@@ -73,7 +73,7 @@ function payOf(L){const c=L.career,lf=c&&c.life;if(!lf)return 0;const J=LF.jobOf
 const COURSE={0:'Workplace safety & basics',1:'Advanced skills certificate',2:'Leadership training',3:'Management course',4:'Executive program'};
 function reqs(L){const J=LF.jobOf(L.career.life.job),t=tr(L),k=t.lvl,n=track(J).length;if(k>=n-1)return null;const wk=3+(k%3)+Math.floor(k/4),sh=1+Math.floor(k/3),cost=(k+1)%2===0?Math.max(150,Math.round(levelPay(J,k+1)*0.03/50)*50):0;
   return{wk,sh,cost,course:cost?COURSE[Math.min(4,Math.floor((k+1)*5/n))]:null,next:track(J)[k+1],nextPay:levelPay(J,k+1)}}
-function weekTick(L){if(!L.career||!L.career.life)return;const t=tr(L);t.wk++;t.sh++}
+function weekTick(L){if(!L.career||!L.career.life)return;L.career.life.wkAll=(L.career.life.wkAll||0)+1;const t=tr(L);t.wk++;t.sh++}
 function promosThisYear(L){return (tr(L).yr||{})[L.season]||0}
 function ready(L){const r=reqs(L),t=tr(L);if(!r)return{done:true};return{wk:t.wk>=r.wk,sh:t.sh>=r.sh,course:!r.cost||t.course,cap:promosThisYear(L)<3,r}}
 function review(L){const s=ready(L);if(s.done||!s.wk||!s.sh||!s.course)return{ok:false,msg:'Finish the missions first.'};if(!s.cap)return{ok:false,msg:'You already got 3 promotions this year. Next chance is next year.'};

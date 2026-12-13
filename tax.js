@@ -166,7 +166,7 @@ function week(L,b){if(!b||L.phase!=='regular')return;const key=L.season+'_'+L.we
   const log=(b.taxLog=b.taxLog||{})[L.season]=(b.taxLog||{})[L.season]||{tax:0,bills:0,prop:0,inc:0,unpaid:0};
   log.tax+=Math.round(P.income.total/n);log.prop+=tx-Math.round(P.income.total/n);log.bills+=bl;log.inc=P.income.inc;log.rate=P.income.rate;log.where=P.res.cc==='US'?`${P.res.city}, ${P.res.state}`:`${P.res.city}, ${P.res.country}`;
   if(b.owe>0&&L.season>(b.oweSince||L.season)){const left=Math.round(b.owe);b.owe=0;b.oweSince=null;b.garnish=b.garnish&&b.garnish.left>0?{...b.garnish,left:b.garnish.left+left}:{left,since:L.season,paid:0};
-    LG.log(L,[],`Unpaid taxes and bills (${LG.money(left)}) went to collections. A quarter of every paycheck will be garnished until it's paid.`)}
+    PF.L.log(L,[],`Unpaid taxes and bills (${PF.L.money(left)}) went to collections. A quarter of every paycheck will be garnished until it's paid.`)}
   let want=due+(b.owe||0);const pay=Math.max(0,Math.min(want,Math.floor(b.cash)));b.cash-=pay;want-=pay;
   if(want>0){if(!(b.owe>0))b.oweSince=L.season;b.owe=want;log.unpaid=want}else{b.owe=0;b.oweSince=null}}
 
