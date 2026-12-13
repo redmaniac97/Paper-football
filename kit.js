@@ -17,7 +17,7 @@ K._init=function(g){const T=THREE;{
     g.scene.children.forEach(n=>{const parts=[];const inv=new T.Matrix4().copy(n.matrixWorld).invert();let nmap=null;n.traverse(o=>{if(o.isMesh){if(!map&&o.material&&o.material.map)map=o.material.map;if(!nmap&&o.material&&o.material.map)nmap=o.material.map;const m=new T.Matrix4().multiplyMatrices(inv,o.matrixWorld);parts.push(o.geometry.clone().applyMatrix4(m))}});
       if(!parts.length)return;const nm=String(n.name).replace(/_\d+$/,'');if(K.geo[nm])return;K.mapOf[nm]=nmap||map;const geo=merge(parts);geo.userData.keep=true;geo.computeBoundingBox();K.geo[nm]=geo;const b=geo.boundingBox;K.size[nm]={w:b.max.x-b.min.x,h:b.max.y,d:b.max.z-b.min.z,cx:(b.max.x+b.min.x)/2,cz:(b.max.z+b.min.z)/2}});
     K.mats={};K.mat=K.matFor(map);K.ready=true}};
-K.matFor=function(map){const id=map?map.uuid:'none';if(!K.mats[id]){const m=new THREE.MeshLambertMaterial({map});m.userData.keep=true;K.mats[id]=m}return K.mats[id]};
+K.matFor=function(map){const id=map?map.uuid:'none';if(!K.mats[id]){const m=new THREE.MeshStandardMaterial({map,roughness:0.82,metalness:0,envMapIntensity:0.55});m.userData.keep=true;K.mats[id]=m}return K.mats[id]};
 K.matOf=function(nm){return K.matFor(K.mapOf&&K.mapOf[nm])};
 /* houses: four paint schemes (Kenney's colour map and its three variations) */
 K.houseMat=function(v){if(!v||!K.houseTex||!K.houseTex[v-1])return K.matOf('house-a');return K.matFor(K.houseTex[v-1])};
