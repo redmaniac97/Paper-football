@@ -24,7 +24,7 @@ K.houseMat=function(v){if(!v||!K.houseTex||!K.houseTex[v-1])return K.matOf('hous
 const HOUSES='abcdefghijklmnopqrstu'.split('').map(c=>'house-'+c);
 K.houses=function(par,list,R,snow){if(!K.ready||!list.length)return false;const T=THREE,groups={};
   list.forEach(([x,z,yaw,out])=>{const nm=HOUSES[Math.floor(R()*HOUSES.length)],v=snow?0:Math.floor(R()*4),k=nm+'|'+v,S=K.size[nm],s=9+R()*1.2,_o=out&&(out.hw=S.w*s/2,out.hd=S.d*s/2,out.hh=(S.h||0.6)*s,out.ok=1),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw),off=new T.Vector3(-S.cx*s,0,-S.cz*s).applyQuaternion(q),m=new T.Matrix4().compose(new T.Vector3(x+off.x,0,z+off.z),q,new T.Vector3(s,s,s));(groups[k]=groups[k]||[]).push(m)});
-  for(const [k,ms] of Object.entries(groups)){const [nm,v]=k.split('|'),im=new T.InstancedMesh(K.geo[nm],K.houseMat(+v),ms.length);ms.forEach((m,i)=>im.setMatrixAt(i,m));im.instanceMatrix.needsUpdate=true;im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;par.add(im)}return true};
+  for(const [k,ms] of Object.entries(groups)){const [nm,v]=k.split('|'),im=new T.InstancedMesh(K.geo[nm],K.houseMat(+v),ms.length);ms.forEach((m,i)=>im.setMatrixAt(i,m));im.instanceMatrix.needsUpdate=true;im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;par.add(im);K.reg(im)}return true};
 function merge(gs){const T=THREE;let n=0,ni=0;gs.forEach(g=>{n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count});
   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),idx=new Uint32Array(ni);let o=0,oi=0;
   gs.forEach(g=>{const P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,c=P.count;for(let i=0;i<c;i++){pos[(o+i)*3]=P.getX(i);pos[(o+i)*3+1]=P.getY(i);pos[(o+i)*3+2]=P.getZ(i);if(N){nor[(o+i)*3]=N.getX(i);nor[(o+i)*3+1]=N.getY(i);nor[(o+i)*3+2]=N.getZ(i)}if(U){uv[(o+i)*2]=U.getX(i);uv[(o+i)*2+1]=U.getY(i)}}
@@ -57,6 +57,9 @@ K.placeFront=function(par,x,frontZ,w,d,h,R){if(!K.ready)return null;const T=THRE
   const s=Math.min(w/S.w,d/S.d*1.1)*0.98,dd=S.d*s;
   if(K.batch&&par&&par.isScene){K.place(par,nm,x,frontZ-dd/2,Math.PI,s);return{d:dd,h:S.h*s}}
   /* streamed districts: a plain mesh (shared geometry) */const m=new T.Mesh(K.geo[nm],K.matOf(nm));m.scale.setScalar(s);m.rotation.y=Math.PI;m.position.set(x+S.cx*s,0,frontZ-dd/2+S.cz*s);m.castShadow=true;m.receiveShadow=true;par.add(m);return{d:dd,h:S.h*s}};
-K.end=function(sc){if(!K.batch)return;const T=THREE;for(const [nm,list] of Object.entries(K.batch)){const im=new T.InstancedMesh(K.geo[nm],K.matOf(nm),list.length);list.forEach((m,i)=>im.setMatrixAt(i,m));im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.castShadow=true;im.receiveShadow=true;im.userData.kit=nm;sc.add(im)}K.batch=null};
+K.end=function(sc){if(!K.batch)return;const T=THREE;for(const [nm,list] of Object.entries(K.batch)){const im=new T.InstancedMesh(K.geo[nm],K.matOf(nm),list.length);list.forEach((m,i)=>im.setMatrixAt(i,m));im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.castShadow=true;im.receiveShadow=true;im.userData.kit=nm;sc.add(im);K.reg(im)}K.batch=null};
+/* distance culling for the instanced kit models: only houses/buildings within sight are drawn (a big city has thousands, ~3k triangles each) */
+K.live=[];K.reg=function(im){im.userData.all=im.instanceMatrix.array.slice(0,im.count*16);K.live.push(im)};
+K.cull=function(px,pz,r){const r2=r*r;K.live=K.live.filter(im=>{let p=im;while(p.parent)p=p.parent;if(!p.isScene)return false;const A=im.userData.all,N=A.length>>4,D=im.instanceMatrix.array;let c=0;for(let i=0;i<N;i++){const dx=A[i*16+12]-px,dz=A[i*16+14]-pz;if(dx*dx+dz*dz<r2){if(c!==i)D.set(A.subarray(i*16,i*16+16),c*16);c++}}if(c!==im.count||c){im.count=c;im.instanceMatrix.needsUpdate=true}return true})};
 K.LOW=LOW;K.HOUSES=HOUSES;K.WIDE=WIDE;PF.KIT=K;
 })();

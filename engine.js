@@ -953,7 +953,7 @@ function drawKickView(){
   if(dep(b.X,b.Yd)>dep(0,END)){drawB();drawPosts()}else{drawPosts();drawB()}
 }
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+  const dt=Math.max(0,Math.min(0.05,(now-last)/1000||0));last=now;
   if(T&&W&&cut){ctx.clearRect(0,0,W,H);drawCut(dt)}
   else if(T&&W){if(!paused)step(dt);ctx.clearRect(0,0,W,H);
     if(kickView())drawKickView();

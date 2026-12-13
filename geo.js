@@ -76,7 +76,9 @@ function townIndex(){if(TI)return TI;const T=PF.TOWNS||{},LL=PF.TLL||{},P=PF.TPO
 function townAtW(name,cc){if(!PF.WT)return null;if(/^jerusalem$/i.test(String(name||'').trim()))name='Al-Quds';const I=townIndex(),k=String(name||'').toLowerCase()+'|'+String(cc||'').toUpperCase();let o=I.byName.get(k);if(o)return o;
   const w=where(name,'',cc);if(!w||w.cc!==cc)return null;let best=null,bd=1e9;const la=Math.floor(w.lat*4),lo=Math.floor(w.lon*4);for(let i=la-1;i<=la+1;i++)for(let j=lo-1;j<=lo+1;j++){const g=I.grid.get(i+','+j);if(g)g.forEach(x=>{if(x.cc!==cc)return;const d=(x.lat-w.lat)**2+(x.lon-w.lon)**2;if(d<bd){bd=d;best=x}})}
   return best&&bd<0.01?best:{n:name,st:cc,cc,c:'',lat:w.lat,lon:w.lon,pop:0}}
-function townAny(name,st,cc){return(!cc||cc==='US')?townAt(name,st):townAtW(name,cc)}
+/* other spellings people use for the same city */
+const TOWN_ALIAS={makkah:'Mecca','makkah al-mukarramah':'Mecca','mecca al-mukarramah':'Mecca',madinah:'Medina','al-madinah':'Medina','madinah al-munawwarah':'Medina','al madinah':'Medina',jerusalem:'Al-Quds','al quds':'Al-Quds',alquds:'Al-Quds'};
+function townAny(name,st,cc){const al=TOWN_ALIAS[String(name||'').toLowerCase().trim()];if(al&&cc&&cc!=='US')name=al;return(!cc||cc==='US')?townAt(name,st):townAtW(name,cc)}
 /* provinces and their towns (outside the US) */
 function worldRegions(cc){const W=PF.WT&&PF.WT[cc];return W&&W[3]?W[3].split('|').filter(Boolean).sort():[]}
 function worldTowns(cc,region,max){const W=PF.WT&&PF.WT[cc];if(!W)return[];const N=W[0].split('|'),RG=(W[3]||'').split('|'),RI=(W[4]||'').split('|'),ri=region?RG.indexOf(region):-1,out=[];
