@@ -45,6 +45,19 @@ const L=[
 ['beachcruiser','Beach cruiser convertible',36e3,'Sand in the floor mats. Worth it.',[1.85,1.4,4.6,34,0.35],'sedan','#38bdf8',['convertible'],'used'],
 ['luxsuv2','Luxury compact SUV',72e3,'Leather, a panoramic roof and a two-tone finish.',[1.95,1.68,4.75,38,0.4],'suv','#78350f',['twotone','sunroof','chrome'],'suv'],
 ['offroad4','Four-door off-roader',62e3,'Lockers, skid plates and a spare on the back.',[1.95,1.9,4.85,30,0.47],'suv','#4d7c0f',['bull','rack','snorkel'],'offroad'],
-['cruiser57','1950s cruiser',95e3,'Chrome everywhere and a two-tone roof.',[2.0,1.42,5.4,34,0.36],'sedan','#5eead4',['chrome','twotone'],'classic']];
+['cruiser57','1950s cruiser',95e3,'Chrome everywhere and a two-tone roof.',[2.0,1.42,5.4,34,0.36],'sedan','#5eead4',['chrome','twotone'],'classic'],
+/* cars of the past (sold only in their years) */
+['benz86','Horseless carriage (motorwagen)',32e3,'Three wheels, one cylinder and 10 mph. People stop and stare.',[1.4,1.5,2.7,5,0.5],'sedan','#1c1917',['convertible'],'classic'],
+['modelt','Model T',15e3,'Any color you want, as long as it\'s black. Hand-crank to start.',[1.68,1.95,3.4,19,0.42],'sedan','#111827',['convertible'],'classic'],
+['roadster20','1920s roadster',35e3,'A rumble seat and a long hood.',[1.7,1.5,4.1,26,0.4],'sport','#7f1d1d',['convertible','chrome'],'classic'],
+['sedan30','1930s sedan',30e3,'Running boards and round headlights.',[1.8,1.75,4.8,28,0.4],'sedan','#1f2937',['chrome'],'classic'],
+['woodie','Wood-paneled station wagon',38e3,'Real wood on the sides. Room for the whole family.',[1.9,1.75,5.0,28,0.38],'sedan','#7c4a26',['twotone'],'used'],
+['jeep','Army-surplus jeep',25e3,'Goes anywhere. No roof, no doors, no problem.',[1.6,1.8,3.4,26,0.42],'suv','#4d5d2a',['convertible'],'offroad'],
+['fin59','Tailfin cruiser',55e3,'Two-tone paint, chrome everywhere and fins like a rocket.',[2.0,1.4,5.6,36,0.36],'sedan','#f472b6',['chrome','twotone'],'classic'],
+['beetle','Bug-shaped economy car',20e3,'Air-cooled engine in the back. It runs forever.',[1.55,1.5,4.05,30,0.33],'sedan','#60a5fa',[],'compact'],
+['pony64','Pony car',38e3,'Long hood, short deck, V8 rumble.',[1.8,1.3,4.6,40,0.35],'sport','#dc2626',['stripes'],'muscle'],
+['wagon70','Wood-grain family wagon',32e3,'Fake wood on the sides and a rear-facing back seat.',[1.95,1.45,5.5,32,0.36],'sedan','#a16207',['twotone','rack'],'used'],
+['box80','Boxy 1980s sedan',22e3,'Square headlights and a cassette deck.',[1.75,1.4,4.6,34,0.34],'sedan','#9ca3af',[],'used'],
+['hatch80','1980s hot hatch',24e3,'Light, quick and loud.',[1.65,1.4,3.9,36,0.32],'sedan','#f8fafc',['stripes'],'compact']];
 PF.NEWCARS={};PF.CAR_ALIAS={};L.forEach(a=>{PF.NEWCARS[a[0]]={n:a[1],spec:a[4],cls:a[5],col:a[6],x:a[7]};PF.CAR_ALIAS[a[0]]=[a[8],a[6]]});
 PF.NEWCAR_LIST=L.map(a=>[a[0],a[1],a[2],a[3]]);})();
